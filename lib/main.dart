@@ -1,23 +1,30 @@
-import 'package:donut_app_8sc/screens/home_page.dart';
 import 'package:flutter/material.dart';
+import 'screens/login_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const TechStoreApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class TechStoreApp extends StatelessWidget {
+  const TechStoreApp({Key? key}) : super(key: key);
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Tech Store',
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        primaryColor: const Color(0xFF0A0E27),
+        scaffoldBackgroundColor: const Color(0xFF0F1419),
+        colorScheme: ColorScheme.dark(
+          primary: const Color(0xFF00D9FF),
+          secondary: const Color(0xFF7B2FFF),
+          surface: const Color(0xFF1A1F2E),
+          background: const Color(0xFF0F1419),
+        ),
+        fontFamily: 'Inter',
       ),
-      home: const HomePage(),
+      home: const LoginScreen(),
     );
   }
 }
